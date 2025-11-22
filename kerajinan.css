@@ -1,0 +1,209 @@
+/* Reset & dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #000000; 
+}
+
+/* Kerajinan — animasi marquee sederhana */
+.kerajinan-animated { padding: 40px 12px; }
+
+/* baris yang memuat video + teks */
+.marquee-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0;
+  min-height: 140px;
+  overflow: hidden;
+}
+.marquee-row.reverse { flex-direction: row-reverse; }
+
+/* item umum */
+.marquee-item { flex: 1 1 48%; position: relative; overflow: hidden; }
+
+/* video style */
+.video-move video {
+  width: 220%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: translateX(-100%); /* start off left for lr animation */
+  /* animation assigned via directional classes */
+}
+.video-move.lr video { animation: move-lr var(--speed-video, 14s) linear infinite; }
+.video-move.rl video { transform: translateX(100%); animation: move-rl var(--speed-video, 14s) linear infinite; }
+
+/* moving text */
+.text-move { display:flex; align-items:center; height:100%; padding: 8px; }
+.moving-text {
+  white-space: nowrap;
+  font-weight:600;
+  font-size:1.1rem;
+  transform: translateX(100%);
+  animation: move-rl var(--speed-text, 12s) linear infinite;
+}
+.text-move.lr .moving-text { transform: translateX(-100%); animation: move-lr var(--speed-text, 12s) linear infinite; }
+
+/* marquee strip (gambar) */
+.marquee-strip { margin: 24px 0; overflow: hidden; }
+.strip-track {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  /* lebar track panjang; animasi horizontal */
+  animation: strip-move var(--speed-strip, 18s) linear infinite;
+  will-change: transform;
+}
+.strip-group { display:flex; gap:16px; align-items:center; }
+.strip-group img {
+  width: clamp(200px, 28vw, 360px);
+  height: clamp(140px, 24vw, 260px);
+  object-fit: cover;
+  border-radius:8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* speeds and keyframes */
+@keyframes move-lr { from { transform: translateX(-120%);} to { transform: translateX(120%);} }
+@keyframes move-rl { from { transform: translateX(120%);} to { transform: translateX(-120%);} }
+/* strip moves left->right but start slightly inset on left by shifting start offset */
+@keyframes strip-move { 
+  0% { transform: translateX(-40%); }   /* start sedikit masuk dari kiri */
+  100% { transform: translateX(60%); }
+}
+
+/* make animations pause on hover for accessibility */
+.marquee-row:hover .video-move video,
+.marquee-row:hover .moving-text,
+.marquee-strip:hover .strip-track {
+  animation-play-state: paused;
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .video-move video,
+  .moving-text,
+  .strip-track { animation: none !important; transform: none !important; }
+}
+
+/* responsive tweaks */
+@media (max-width:860px) {
+  .marquee-row { flex-direction: column; gap:12px; }
+  .marquee-item { width:100%; flex-basis: auto; height:160px; }
+  .video-move video { width: 200%; }
+  .moving-text { font-size: 1rem; }
+  .strip-group img { width: clamp(140px, 40vw, 220px); height: clamp(110px, 36vw, 160px); }
+}
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* OVERRIDE: hentikan animasi bergerak khusus untuk video di bagian Kerajinan */
+.video-move video,
+.video-move .video-iframe iframe {
+  animation: none !important;
+  transform: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+/* jika ingin teks tetap bergerak, tidak perlu ubah yang terkait .moving-text */
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* Tambahan jarak untuk bagian Kerajinan supaya tidak mepet */
+.kerajinan-animated {
+  padding: 48px 20px; /* ruang vertikal + sisi */
+}
+
+/* tiap baris marquee (video + teks) diberi ruang lebih */
+.marquee-row {
+  gap: 28px;               /* jarak antar item dalam baris */
+  margin: 40px 0;          /* jarak antar baris */
+  padding: 18px 12px;      /* ruang dalam baris */
+  min-height: 180px;
+}
+
+/* item di dalam baris (video / teks) */
+.marquee-item {
+  padding: 12px;
+  border-radius: 10px;
+  background: transparent; /* kalau mau diberi latar ubah sini */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* atur video agar tidak memanjang keluar dan punya ruang */
+.video-move video {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* strip gambar (marquee gambar) lebih longgar */
+.marquee-strip {
+  margin: 32px 0;
+  padding: 12px 6px;
+}
+.strip-track {
+  gap: 20px;
+  padding: 8px 6px;
+}
+
+/* gambar dalam strip punya ruang dan radius */
+.strip-group img {
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* responsive: pada layar sempit beri jarak vertikal yang sesuai */
+@media (max-width: 860px) {
+  .marquee-row {
+    flex-direction: column;
+    gap: 18px;
+    padding: 12px;
+    min-height: auto;
+  }
+  .marquee-item {
+    width: 100%;
+    padding: 8px;
+  }
+  .video-move video {
+    min-height: 160px;
+  }
+  .strip-group img {
+    width: clamp(140px, 40vw, 220px);
+    height: auto;
+  }
+}
+
+/* Non-aktifkan teks bergerak pada section Kerajinan */
+.kerajinan-animated .moving-text,
+.kerajinan-animated .text-move .moving-text {
+  animation: none !important;
+  transform: none !important;
+  white-space: normal;    /* biar teks membungkus baris */
+  display: block;
+  overflow: visible;
+  text-align: left;       /* ubah ke center jika mau rata tengah */
+}
+
+/* Pastikan container teks terpusat vertikal jika diperlukan */
+.kerajinan-animated .text-move {
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+/* ...existing code... */

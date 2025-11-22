@@ -1,0 +1,94 @@
+/* Reset & dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #000000; 
+}
+
+/* Section */
+.berita-section {
+  padding: 40px 0;
+}
+
+.berita-section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Wrapper agar grid benar-benar di tengah */
+.polaroid-container {
+  display: flex;
+  justify-content: center;
+}
+
+/* Grid 5 kolom di tengah */
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  width: 100%;
+  max-width: 1500px; /* agar tetap di tengah dan tidak melebar */
+}
+
+/* Kartu polaroid */
+.polaroid {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+  transition: 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.polaroid:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 28px rgba(0,0,0,0.18);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+/* Caption */
+.polaroid-caption {
+  padding: 15px;
+}
+
+.polaroid-caption h3 {
+  margin: 0 0 8px 0;
+}
+
+.polaroid-caption p {
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* Read more */
+.readmore {
+  text-decoration: none;
+  font-weight: bold;
+  color: #0066cc;
+}
+
+.readmore:hover {
+  color: #003f80;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+  .polaroid-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .polaroid-grid {
+    grid-template-columns: 1fr;
+  }
+}

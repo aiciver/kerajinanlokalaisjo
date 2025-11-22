@@ -1,0 +1,948 @@
+/* Reset & dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #000000; 
+}
+
+html, body { height: 100%; background: #ffffff; }
+
+/* ...existing code... */
+
+/* SPLASH / OPENING ANIMATION */
+#splash {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 9999;
+  background: linear-gradient(45deg, #b41638 0%, #d96b6b 30%, #563232 60%, #f3b6b6 100%);
+  background-size: 600% 600%;
+  animation: gradientShift 8s ease infinite;
+  color: #c65858;
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+/* inner logo + title */
+.splash-inner { text-align: center; animation: splashIn .9s ease both; }
+.splash-logo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+  border: 3px solid rgba(255,255,255,0.12);
+}
+.splash-title {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.3px;
+}
+
+/* hide state */
+#splash.splash-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* animations */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes splashIn {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #splash { animation: none; }
+  .splash-inner { animation: none; transform: none; }
+}
+
+/* ...existing code... */
+
+/* Header Navbar (simple, transparan) */
+.navbar {
+  background: transparent;
+  display: flex;
+  align-items: center;
+  padding: 8px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Logo kecil, bundar, tanpa background */
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 20%;
+  object-fit: cover;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  display: block;
+}
+
+.logo-area h1 {
+  font-size: 16px;
+  color: inherit;
+  font-weight: 600;
+}
+
+/* sembunyikan menu header karena nav dipindah ke banner */
+.navbar .menu { display: none; }
+
+/* Banner & nav di atas kanan (tanpa kotak/pill) */
+.banner {
+  position: relative;
+  display: block;
+}
+.banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.banner-menu {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 12px;
+  padding: 0;
+  background: transparent;
+  z-index: 10;
+}
+
+/* link sebagai teks biasa (tidak kotak) */
+.banner-menu a {
+  color: #fff; /* putih agar terlihat di atas gambar */
+  text-decoration: none;
+  font-weight: 600;
+  padding: 6px 8px;
+  opacity: 0.95;
+}
+.banner-menu a:hover { text-decoration: underline; opacity: 1; }
+.banner-menu a.active { text-decoration: underline; }
+
+/* responsive kecilkan jarak */
+@media (max-width: 640px) {
+  .banner-menu { top: 10px; right: 10px; gap: 8px; }
+  .banner-menu a { padding: 6px 6px; font-size: 14px; }
+}
+
+
+/* --- Side-card (sejarah): kecil, memanjang, tanpa background --- */
+.side-card {
+  width: clamp(220px, 26vw, 300px); /* ukurannya lebih kecil */
+  height: 140px;                    /* lebih pendek -> bentuk persegi panjang */
+  background: transparent;          /* hapus background putih */
+  box-shadow: none;                 /* hapus shadow */
+  border: 1px solid rgba(0,0,0,0.06); /* tipis saja agar terlihat */
+  overflow: hidden;
+  border-radius: 8px;
+  display: flex;
+  align-items: stretch;
+}
+
+/* gambar di dalam side-card menyesuaikan */
+.side-card img {
+  width: 40%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* teks di samping gambar */
+.side-card .card-body,
+.side-card h3,
+.side-card p {
+  width: 60%;
+  padding: 10px;
+  color: inherit; /* tetap mengikuti warna teks global */
+}
+
+/* kecilkan ruang tengah di desktop, sembunyikan di mobile */
+.sejarah-main {
+  flex: 0 0 24px;
+  min-width: 20px;
+  padding: 0;
+  background: transparent;
+}
+@media (max-width: 860px) {
+  .side-card { width: 100%; height: 120px; }
+  .sejarah-main { display: none; }
+}
+
+/* ...existing code... */
+
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+}
+
+.logo-area h1 {
+  font-size: 18px;
+  color: #000000;
+}
+
+/* 🔹 Menu navigasi */
+.menu a {
+  text-decoration: none;
+  color: #000000;
+  margin-left: 20px;
+  font-weight: 500;
+}
+
+.menu a:hover,
+.menu a.active {
+  color: #000000;
+  border-bottom: 2px solid #b41638;
+  padding-bottom: 3px;
+}
+
+/* 🔹 Hero Section */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: #f4f6f8;
+}
+
+.hero h2 {
+  color: #000000;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #000000;
+  font-size: 16px;
+}
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* Tambah jarak antara header dan konten (sejarah/kerajinan/berita) */
+.navbar {
+  margin-bottom: 22px; /* jarak bawah navbar */
+}
+
+main {
+  padding-top: 20px;   /* jarak atas untuk seluruh isi halaman */
+}
+
+/* Jika ingin jarak ekstra khusus untuk section Sejarah */
+#sejarah {
+  margin-top: 10px;
+  padding-top: 6px;
+}
+
+/* Responsif: kurangi jarak di layar kecil supaya tidak terlalu panjang */
+@media (max-width: 860px) {
+  .navbar { margin-bottom: 14px; }
+  main { padding-top: 12px; }
+  #sejarah { margin-top: 8px; padding-top: 4px; }
+}
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* Paksakan layout bersebelahan (kiri & kanan) untuk section yang butuh dua kolom */
+.sejarah-grid,
+.profiles-row { /* .profiles-row opsional kalau mau pakai wrapper khusus untuk 2-kolom */
+  display: flex !important;
+  gap: 24px;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Setiap card isi 50% - jarak/half-gap */
+.sejarah-grid .side-card,
+.profiles-row .profile-card {
+  flex: 0 0 calc(50% - 12px);
+  max-width: calc(50% - 12px);
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+/* Pastikan side-card menampilkan gambar di samping teks (row) */
+.sejarah-grid .side-card {
+  flex-direction: row;
+}
+.sejarah-grid .side-card img {
+  width: 45%;
+  height: auto;
+  object-fit: cover;
+}
+.sejarah-grid .side-card .card-body {
+  width: 55%;
+  padding: 16px;
+  text-align: left;
+}
+
+/* Profil: foto di kiri, teks di kanan */
+.profiles-row .profile-card {
+  flex-direction: row;
+  align-items: center;
+}
+.profiles-row .profile-photo {
+  width: 108px;
+  aspect-ratio: 3/4;
+  flex-shrink: 0;
+}
+.profiles-row .profile-info { flex: 1; padding-left: 12px; }
+
+/* Responsif: tumpuk di layar sempit */
+@media (max-width: 860px) {
+  .sejarah-grid,
+  .profiles-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sejarah-grid .side-card,
+  .profiles-row .profile-card {
+    flex: 0 0 auto;
+    max-width: 100%;
+    width: 100%;
+  }
+  .sejarah-grid .side-card img { width: 100%; height: auto; }
+  .sejarah-grid .side-card .card-body { width: 100%; text-align: center; padding: 12px; }
+}
+
+/* ...existing code... */
+
+/* --- Section styling --- */
+.kerajinan-section {
+  padding: 40px 0;
+}
+
+.kerajinan-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* --- Carousel Container --- */
+.carousel {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Wrapper untuk scroll horizontal --- */
+.carousel-track-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;       /* Firefox */
+}
+
+.carousel-track-wrapper::-webkit-scrollbar {
+  display: none;  /* Chrome/Safari */
+}
+
+/* --- Track (deretan slide) --- */
+.carousel-track {
+  display: flex;
+  gap: 16px;
+  padding: 10px;
+}
+
+/* --- Slide individual --- */
+.carousel-slide {
+  min-width: 280px;         /* ubah sesuai kebutuhan */
+  height: 280px;            /* rasio 1:1 */
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Gambar --- */
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Dots (opsional jika kamu pakai JS untuk aktif state) --- */
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+  gap: 6px;
+}
+
+.dots button {
+  width: 10px;
+  height: 10px;
+  background: #aaa;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dots button.active {
+  background: #333;
+  transform: scale(1.2);
+}
+
+/* Section */
+.berita-section {
+  padding: 40px 0;
+}
+
+.berita-section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Wrapper agar grid benar-benar di tengah */
+.polaroid-container {
+  display: flex;
+  justify-content: center;
+}
+
+/* Grid 5 kolom di tengah */
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  width: 100%;
+  max-width: 1500px; /* agar tetap di tengah dan tidak melebar */
+}
+
+/* Kartu polaroid */
+.polaroid {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+  transition: 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.polaroid:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 28px rgba(0,0,0,0.18);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+/* Caption */
+.polaroid-caption {
+  padding: 15px;
+}
+
+.polaroid-caption h3 {
+  margin: 0 0 8px 0;
+}
+
+.polaroid-caption p {
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* Read more */
+.readmore {
+  text-decoration: none;
+  font-weight: bold;
+  color: #0066cc;
+}
+
+.readmore:hover {
+  color: #003f80;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+  .polaroid-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .polaroid-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ...existing code... */
+
+/* Kerajinan — animasi marquee sederhana */
+.kerajinan-animated { padding: 40px 12px; }
+
+/* baris yang memuat video + teks */
+.marquee-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0;
+  min-height: 140px;
+  overflow: hidden;
+}
+.marquee-row.reverse { flex-direction: row-reverse; }
+
+/* item umum */
+.marquee-item { flex: 1 1 48%; position: relative; overflow: hidden; }
+
+/* video style */
+.video-move video {
+  width: 220%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: translateX(-100%); /* start off left for lr animation */
+  /* animation assigned via directional classes */
+}
+.video-move.lr video { animation: move-lr var(--speed-video, 14s) linear infinite; }
+.video-move.rl video { transform: translateX(100%); animation: move-rl var(--speed-video, 14s) linear infinite; }
+
+/* moving text */
+.text-move { display:flex; align-items:center; height:100%; padding: 8px; }
+.moving-text {
+  white-space: nowrap;
+  font-weight:600;
+  font-size:1.1rem;
+  transform: translateX(100%);
+  animation: move-rl var(--speed-text, 12s) linear infinite;
+}
+.text-move.lr .moving-text { transform: translateX(-100%); animation: move-lr var(--speed-text, 12s) linear infinite; }
+
+/* marquee strip (gambar) */
+.marquee-strip { margin: 24px 0; overflow: hidden; }
+.strip-track {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  /* lebar track panjang; animasi horizontal */
+  animation: strip-move var(--speed-strip, 18s) linear infinite;
+  will-change: transform;
+}
+.strip-group { display:flex; gap:16px; align-items:center; }
+.strip-group img {
+  width: clamp(200px, 28vw, 360px);
+  height: clamp(140px, 24vw, 260px);
+  object-fit: cover;
+  border-radius:8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* speeds and keyframes */
+@keyframes move-lr { from { transform: translateX(-120%);} to { transform: translateX(120%);} }
+@keyframes move-rl { from { transform: translateX(120%);} to { transform: translateX(-120%);} }
+/* strip moves left->right but start slightly inset on left by shifting start offset */
+@keyframes strip-move { 
+  0% { transform: translateX(-40%); }   /* start sedikit masuk dari kiri */
+  100% { transform: translateX(60%); }
+}
+
+/* make animations pause on hover for accessibility */
+.marquee-row:hover .video-move video,
+.marquee-row:hover .moving-text,
+.marquee-strip:hover .strip-track {
+  animation-play-state: paused;
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .video-move video,
+  .moving-text,
+  .strip-track { animation: none !important; transform: none !important; }
+}
+
+/* responsive tweaks */
+@media (max-width:860px) {
+  .marquee-row { flex-direction: column; gap:12px; }
+  .marquee-item { width:100%; flex-basis: auto; height:160px; }
+  .video-move video { width: 200%; }
+  .moving-text { font-size: 1rem; }
+  .strip-group img { width: clamp(140px, 40vw, 220px); height: clamp(110px, 36vw, 160px); }
+}
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* OVERRIDE: hentikan animasi bergerak khusus untuk video di bagian Kerajinan */
+.video-move video,
+.video-move .video-iframe iframe {
+  animation: none !important;
+  transform: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+/* jika ingin teks tetap bergerak, tidak perlu ubah yang terkait .moving-text */
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* Tambahan jarak untuk bagian Kerajinan supaya tidak mepet */
+.kerajinan-animated {
+  padding: 48px 20px; /* ruang vertikal + sisi */
+}
+
+/* tiap baris marquee (video + teks) diberi ruang lebih */
+.marquee-row {
+  gap: 28px;               /* jarak antar item dalam baris */
+  margin: 40px 0;          /* jarak antar baris */
+  padding: 18px 12px;      /* ruang dalam baris */
+  min-height: 180px;
+}
+
+/* item di dalam baris (video / teks) */
+.marquee-item {
+  padding: 12px;
+  border-radius: 10px;
+  background: transparent; /* kalau mau diberi latar ubah sini */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* atur video agar tidak memanjang keluar dan punya ruang */
+.video-move video {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* strip gambar (marquee gambar) lebih longgar */
+.marquee-strip {
+  margin: 32px 0;
+  padding: 12px 6px;
+}
+.strip-track {
+  gap: 20px;
+  padding: 8px 6px;
+}
+
+/* gambar dalam strip punya ruang dan radius */
+.strip-group img {
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* responsive: pada layar sempit beri jarak vertikal yang sesuai */
+@media (max-width: 860px) {
+  .marquee-row {
+    flex-direction: column;
+    gap: 18px;
+    padding: 12px;
+    min-height: auto;
+  }
+  .marquee-item {
+    width: 100%;
+    padding: 8px;
+  }
+  .video-move video {
+    min-height: 160px;
+  }
+  .strip-group img {
+    width: clamp(140px, 40vw, 220px);
+    height: auto;
+  }
+}
+
+/* Non-aktifkan teks bergerak pada section Kerajinan */
+.kerajinan-animated .moving-text,
+.kerajinan-animated .text-move .moving-text {
+  animation: none !important;
+  transform: none !important;
+  white-space: normal;    /* biar teks membungkus baris */
+  display: block;
+  overflow: visible;
+  text-align: left;       /* ubah ke center jika mau rata tengah */
+}
+
+/* Pastikan container teks terpusat vertikal jika diperlukan */
+.kerajinan-animated .text-move {
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+}
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* Sejarah: layout gambar + teks + profil */
+.sejarah-hero,
+.sejarah-geo {
+  padding: 36px 16px;
+  text-align: left;
+}
+
+.sejarah-hero-img,
+.geo-img {
+  width: 30%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  margin-bottom: 14px;
+}
+
+.sejarah-text h2,
+.geo-text h3 {
+  color: inherit;
+  margin-bottom: 8px;
+}
+.sejarah-text p,
+.geo-text p {
+  color: rgba(0,0,0,0.7);
+  line-height: 1.5;
+}
+
+/* Profil Pejabat: foto 3x4 potret dan teks di samping */
+.sejarah-profil { padding: 36px 16px; }
+.sejarah-profil h2 { margin-bottom: 20px; color: inherit; }
+
+/* container kartu profil */
+.profiles {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+/* tiap kartu profil: foto (3:4) di kiri, info di kanan */
+.profile-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: transparent;
+  padding: 8px;
+  border-radius: 10px;
+  width: clamp(280px, 32%, 360px);
+}
+
+.profile-photo {
+  width: 108px;              /* lebar foto */
+  aspect-ratio: 3 / 4;       /* menjaga rasio 3x4 */
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  flex-shrink: 0;
+}
+
+.profile-info h3 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+  color: inherit;
+}
+.profile-info p {
+  margin: 0 0 6px 0;
+  color: rgba(0,0,0,0.65);
+  font-size: 0.95rem;
+}
+
+/* spacing antar section agar tidak kemepetan */
+main > section { margin-bottom: 28px; }
+
+/* responsif: tumpuk kartu profil menjadi kolom di layar kecil */
+@media (max-width: 860px) {
+  .profiles { flex-direction: column; gap: 14px; }
+  .profile-card { width: 100%; }
+  .profile-photo { width: 96px; }
+}
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* Preloader styles */
+#preloader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  z-index: 9999;
+  transition: opacity .45s ease, visibility .45s ease;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: all;
+}
+
+#preloader.preloader-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform-origin: center;
+  animation: preloader-pop .45s ease;
+}
+
+.preloader-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  animation: preloader-pulse 1.6s ease-in-out infinite;
+  border: 2px solid rgba(180,22,56,0.08);
+}
+
+.preloader-text {
+  font-weight: 700;
+  color: #b41638; /* merah bata sesuai style */
+  letter-spacing: .2px;
+}
+
+/* Animations */
+@keyframes preloader-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@keyframes preloader-pop {
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .preloader-inner,
+  .preloader-logo {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ...existing code... */
+
+/* FOOTER */
+.footer {
+  background: #921e1e;
+  color: #fff;
+  padding: 40px 0 20px;
+  margin-top: 40px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: auto;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-info h3,
+.footer-form h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.footer-info p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+/* Form */
+.footer-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-form input,
+.footer-form textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+}
+
+.footer-form textarea {
+  height: 100px;
+  resize: none;
+}
+
+.footer-form button {
+  padding: 10px;
+  border: none;
+  background: #3498db;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.footer-form button:hover {
+  background: #2980b9;
+}
+
+/* Copyright */
+footer .copyright {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+/* Responsif */
+@media (max-width: 800px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-info, .footer-form {
+    width: 100%;
+  }
+}
+/* ...existing code... */

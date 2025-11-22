@@ -1,0 +1,500 @@
+/* Reset & dasar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #000000; 
+}
+
+
+.banner-image {
+    width: 100%;
+    display: block;
+}
+
+/* Kotak putih transparan */
+.nav-container {
+    position: absolute;
+    top: 50%;                   /* posisinya di tengah vertikal */
+    left: 50%;                  /* posisinya di tengah horizontal */
+    transform: translate(-50%, -50%);
+    width: 80%;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 50px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* Menu */
+.nav {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 0;
+    margin: 0 0 15px 0;
+}
+
+.nav li a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #5a3d2b;
+    font-size: 18px;
+}
+
+/* Search bar */
+.search-bar {
+    width: 60%;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 2px solid #c7a27c;
+    font-size: 14px;
+}
+
+
+/* --- Side-card (sejarah): kecil, memanjang, tanpa background --- */
+.side-card {
+  width: clamp(220px, 26vw, 300px); /* ukurannya lebih kecil */
+  height: 140px;                    /* lebih pendek -> bentuk persegi panjang */
+  background: transparent;          /* hapus background putih */
+  box-shadow: none;                 /* hapus shadow */
+  border: 1px solid rgba(0,0,0,0.06); /* tipis saja agar terlihat */
+  overflow: hidden;
+  border-radius: 8px;
+  display: flex;
+  align-items: stretch;
+}
+
+/* gambar di dalam side-card menyesuaikan */
+.side-card img {
+  width: 40%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* teks di samping gambar */
+.side-card .card-body,
+.side-card h3,
+.side-card p {
+  width: 60%;
+  padding: 10px;
+  color: inherit; /* tetap mengikuti warna teks global */
+}
+
+/* kecilkan ruang tengah di desktop, sembunyikan di mobile */
+.sejarah-main {
+  flex: 0 0 24px;
+  min-width: 20px;
+  padding: 0;
+  background: transparent;
+}
+@media (max-width: 860px) {
+  .side-card { width: 100%; height: 120px; }
+  .sejarah-main { display: none; }
+}
+
+/* ...existing code... */
+
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+}
+
+.logo-area h1 {
+  font-size: 18px;
+  color: #000000;
+}
+
+/* 🔹 Menu navigasi */
+.menu a {
+  text-decoration: none;
+  color: #000000;
+  margin-left: 20px;
+  font-weight: 500;
+}
+
+.menu a:hover,
+.menu a.active {
+  color: #000000;
+  border-bottom: 2px solid #b41638;
+  padding-bottom: 3px;
+}
+
+/* 🔹 Hero Section */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: #f4f6f8;
+}
+
+.hero h2 {
+  color: #000000;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #000000;
+  font-size: 16px;
+}
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* Tambah jarak antara header dan konten (sejarah/kerajinan/berita) */
+.navbar {
+  margin-bottom: 22px; /* jarak bawah navbar */
+}
+
+main {
+  padding-top: 20px;   /* jarak atas untuk seluruh isi halaman */
+}
+
+/* Jika ingin jarak ekstra khusus untuk section Sejarah */
+#sejarah {
+  margin-top: 10px;
+  padding-top: 6px;
+}
+
+/* Responsif: kurangi jarak di layar kecil supaya tidak terlalu panjang */
+@media (max-width: 860px) {
+  .navbar { margin-bottom: 14px; }
+  main { padding-top: 12px; }
+  #sejarah { margin-top: 8px; padding-top: 4px; }
+}
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* Paksakan layout bersebelahan (kiri & kanan) untuk section yang butuh dua kolom */
+.sejarah-grid,
+.profiles-row { /* .profiles-row opsional kalau mau pakai wrapper khusus untuk 2-kolom */
+  display: flex !important;
+  gap: 24px;
+  align-items: stretch;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Setiap card isi 50% - jarak/half-gap */
+.sejarah-grid .side-card,
+.profiles-row .profile-card {
+  flex: 0 0 calc(50% - 12px);
+  max-width: calc(50% - 12px);
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+/* Pastikan side-card menampilkan gambar di samping teks (row) */
+.sejarah-grid .side-card {
+  flex-direction: row;
+}
+.sejarah-grid .side-card img {
+  width: 45%;
+  height: auto;
+  object-fit: cover;
+}
+.sejarah-grid .side-card .card-body {
+  width: 55%;
+  padding: 16px;
+  text-align: left;
+}
+
+/* Profil: foto di kiri, teks di kanan */
+.profiles-row .profile-card {
+  flex-direction: row;
+  align-items: center;
+}
+.profiles-row .profile-photo {
+  width: 108px;
+  aspect-ratio: 3/4;
+  flex-shrink: 0;
+}
+.profiles-row .profile-info { flex: 1; padding-left: 12px; }
+
+/* Responsif: tumpuk di layar sempit */
+@media (max-width: 860px) {
+  .sejarah-grid,
+  .profiles-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sejarah-grid .side-card,
+  .profiles-row .profile-card {
+    flex: 0 0 auto;
+    max-width: 100%;
+    width: 100%;
+  }
+  .sejarah-grid .side-card img { width: 100%; height: auto; }
+  .sejarah-grid .side-card .card-body { width: 100%; text-align: center; padding: 12px; }
+}
+
+/* ...existing code... */
+
+/* --- Section styling --- */
+.kerajinan-section {
+  padding: 40px 0;
+}
+
+.kerajinan-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* --- Carousel Container --- */
+.carousel {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Wrapper untuk scroll horizontal --- */
+.carousel-track-wrapper {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;       /* Firefox */
+}
+
+.carousel-track-wrapper::-webkit-scrollbar {
+  display: none;  /* Chrome/Safari */
+}
+
+/* --- Track (deretan slide) --- */
+.carousel-track {
+  display: flex;
+  gap: 16px;
+  padding: 10px;
+}
+
+/* --- Slide individual --- */
+.carousel-slide {
+  min-width: 280px;         /* ubah sesuai kebutuhan */
+  height: 280px;            /* rasio 1:1 */
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Gambar --- */
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Dots (opsional jika kamu pakai JS untuk aktif state) --- */
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+  gap: 6px;
+}
+
+.dots button {
+  width: 10px;
+  height: 10px;
+  background: #aaa;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dots button.active {
+  background: #333;
+  transform: scale(1.2);
+}
+
+/* Section */
+.berita-section {
+  padding: 40px 0;
+}
+
+.berita-section h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+/* Wrapper agar grid benar-benar di tengah */
+.polaroid-container {
+  display: flex;
+  justify-content: center;
+}
+
+/* Grid 5 kolom di tengah */
+.polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  width: 100%;
+  max-width: 1500px; /* agar tetap di tengah dan tidak melebar */
+}
+
+/* Kartu polaroid */
+.polaroid {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+  transition: 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.polaroid:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 28px rgba(0,0,0,0.18);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+/* Caption */
+.polaroid-caption {
+  padding: 15px;
+}
+
+.polaroid-caption h3 {
+  margin: 0 0 8px 0;
+}
+
+.polaroid-caption p {
+  margin: 0 0 12px 0;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* Read more */
+.readmore {
+  text-decoration: none;
+  font-weight: bold;
+  color: #0066cc;
+}
+
+.readmore:hover {
+  color: #003f80;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+  .polaroid-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .polaroid-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* FOOTER */
+.footer {
+  background: #921e1e;
+  color: #fff;
+  padding: 40px 0 20px;
+  margin-top: 40px;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: auto;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-info h3,
+.footer-form h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.footer-info p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+/* Form */
+.footer-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-form input,
+.footer-form textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+}
+
+.footer-form textarea {
+  height: 100px;
+  resize: none;
+}
+
+.footer-form button {
+  padding: 10px;
+  border: none;
+  background: #3498db;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.footer-form button:hover {
+  background: #2980b9;
+}
+
+/* Copyright */
+footer .copyright {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+}
+
+/* Responsif */
+@media (max-width: 800px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-info, .footer-form {
+    width: 100%;
+  }
+}
+/* ...existing code... */

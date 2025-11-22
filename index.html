@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda | Kerajinan Lokal Bojonegoro</title>
+  <link rel="stylesheet" href="css/beranda.css">
+</head>
+<body>
+<div class="banner">
+    <img src="images/banner.jpg" alt="Background Banner" class="banner-image">
+
+    <div class="nav-container">
+        <ul class="nav">
+            <li><a href="#">Beranda</a></li>
+            <li><a href="#">Sejarah</a></li>
+            <li><a href="#">Kerajinan</a></li>
+            <li><a href="#">Berita</a></li>
+            <li><a href="#">Kontak</a></li>
+        </ul>
+
+        <input type="text" class="search-bar" placeholder="Search...">
+    </div>
+</div>
+
+
+  <!-- 🔹 ISI HALAMAN -->
+  <main>
+      <!-- SEJARAH & PROFIL (singkat placeholder) -->
+   <section id="sejarah" class="container sejarah">
+      <div class="sejarah-grid">
+        <aside class="side-card left">
+          <img src="images/bojonegoro.jpg" alt="Sejarah Bojonegoro">
+          <div class="card-body">
+            <h3>Sejarah Bojonegoro</h3>
+            <a class="readmore" href="sejarah.html">Awal mula berdirinya Bojonegoro</a>
+          </div>
+        </aside>
+
+        <div class="sejarah-main" aria-hidden="true"></div>
+
+        <aside class="side-card right">
+          <img src="images/bupati.jpg" alt="Letak Geografis">
+          <div class="card-body">
+            <h3>Profil Bojonegoro</h3>
+            <a class="readmore" href="sejarah.html">Letak Geografis dan Profil Bojonegoro</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+   <!-- KERAJINAN (slider + grid 1:1) -->
+  <section id="kerajinan" class="container kerajinan-section">
+    <h2>Kerajinan Lokal</h2>
+
+<div class="carousel" aria-roledescription="carousel">
+  <div class="carousel-track-wrapper">
+    <div class="carousel-track">
+      <div class="carousel-slide"><img src="images/kerajinanasatu.jpg" alt="Kerajinan 1"></div>
+      <div class="carousel-slide"><img src="images/kerajinandua.jpg" alt="Kerajinan 2"></div>
+      <div class="carousel-slide"><img src="images/kerajinantiga.jpg" alt="Kerajinan 3"></div>
+      <div class="carousel-slide"><img src="images/kerajinanempat.jpg" alt="Kerajinan 4"></div>
+       <div class="carousel-slide"><img src="images/kerajinanlima.jpg" alt="Kerajinan 5"></div>
+        <div class="carousel-slide"><img src="images/kerajinanenam.jpg" alt="Kerajinan 5"></div>
+    </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- dot indicators -->
+    <div class="dots" role="tablist" aria-label="Pagination"></div>
+  </section>
+
+<!-- BERITA (polaroid) -->
+  <section id="berita" class="container berita-section">
+    <h2>Berita Kerajinan Lokal Bojonegoro</h2>
+    <div class="polaroid-grid">
+      <article class="polaroid">
+        <a href="berita1.html">
+          <img src="images/beritasatu.jpg" alt="Berita 1">
+        </a>
+        <div class="polaroid-caption">
+          <h3>Kerajinan Anyaman Pandan</h3>
+          <p>Kerajinan Anyaman Pandan Asal Bojonegoro Ini Tembus Pasar Luar Daerah</p>
+          <a class="readmore" href="berita.html">Baca Selengkapnya →</a>
+        </div>
+      </article>
+
+      <article class="polaroid">
+        <a href="berita2.html">
+          <img src="images/beritadua.jpg" alt="Berita 2">
+        </a>
+        <div class="polaroid-caption">
+          <h3>Wisata Edukasi Gerabah</h3>
+          <p>Ingin Berwisata Murah Meriah, Datang Saja ke Wisata Edukasi Gerabah...</p>
+          <a class="readmore" href="berita.html">Baca Selengkapnya →</a>
+        </div>
+      </article>
+
+<article class="polaroid">
+        <a href="berita3.html">
+          <img src="images/beritatiga.jpg" alt="Berita 3">
+        </a>
+        <div class="polaroid-caption">
+          <h3>Limbah Kayu Jati</h3>
+          <p>Pengrajin Asal Bojonegoro ini Sulap Limbah Kayu Jati Menjadi Berbagai Produk Kreatif </p>
+          <a class="readmore" href="berita.html">Baca Selengkapnya →</a>
+        </div>
+      </article>
+
+      <article class="polaroid">
+        <a href="berita4.html">
+          <img src="images/beritaempat.jpg" alt="Berita 3">
+        </a>
+        <div class="polaroid-caption">
+          <h3>Limbah Kayu Jati</h3>
+          <p>Pengrajin Asal Bojonegoro ini Sulap Limbah Kayu Jati Menjadi Berbagai Produk Kreatif </p>
+          <a class="readmore" href="berita.html">Baca Selengkapnya →</a>
+        </div>
+      </article>
+
+            <article class="polaroid">
+        <a href="berita5.html">
+          <img src="images/beritalima.jpg" alt="Berita 3">
+        </a>
+        <div class="polaroid-caption">
+          <h3>Limbah Kayu Jati</h3>
+          <p>Pengrajin Asal Bojonegoro ini Sulap Limbah Kayu Jati Menjadi Berbagai Produk Kreatif </p>
+          <a class="readmore" href="berita.html">Baca Selengkapnya →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  </main>
+
+<!-- 🔹 FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Kolom Kontak -->
+    <div class="footer-info">
+      <h3>Kontak Kami</h3>
+      <p><strong>Alamat:</strong> Jl. Raya Bojonegoro No. 123, Jawa Timur</p>
+      <p><strong>Telepon:</strong> 0812-3456-7890</p>
+      <p><strong>Email:</strong> kerajinanbojonegoro@gmail.com</p>
+    </div>
+
+    <!-- Kolom Form -->
+    <div class="footer-form">
+      <h3>Kotak Saran</h3>
+      <form id="saranForm">
+        <input type="text" id="nama" placeholder="Nama Anda" required>
+        <input type="email" id="email" placeholder="Email Anda" required>
+        <textarea id="pesan" placeholder="Tulis saran Anda..." required></textarea>
+        <button type="submit">Kirim Saran</button>
+      </form>
+      <p id="status"></p>
+    </div>
+
+  </div>
+
+  <p class="copyright">© 2025 Kerajinan Lokal Bojonegoro</p>
+</footer>
+
+
+  <!-- ...existing code... -->
+  <script src="js/slider.js"></script>
+
+</body>
+</html>
