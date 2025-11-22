@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kerajinan | Kerajinan Lokal Bojonegoro</title>
+  <link rel="stylesheet" href="css/kerajinan.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo-area">
+      <img src="images/logobojonegoro.jpg" alt="Logo" class="logo">
+      <h1>Kerajinan Lokal Bojonegoro</h1>
+    </div>
+    <nav class="menu" aria-label="Main navigation">
+      <a href="index.html">Beranda</a>
+      <a href="sejarah.html">Sejarah</a>
+      <a href="kerajinan.html" class="active">Kerajinan</a>
+      <a href="berita.html">Berita</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container kerajinan-animated">
+         <!-- Row 1: video kiri->kanan, teks kanan->kiri -->
+
+      <div class="marquee-row reverse">
+        <div class="marquee-item text-move lr">
+          <div class="moving-text">Dukung pengrajin lokal — beli asli, bantu ekonomi masyarakat</div>
+        </div>
+        <div class="marquee-item video-move rl">
+          <video src="images/video1.mp4" autoplay loop muted playsinline></video>
+        </div>
+      </div>
+
+      <!-- Row 2: gambar bergerak kiri->kanan, sedikit masuk dari kiri -->
+      <div class="marquee-strip">
+        <div class="strip-track">
+          <!-- duplikasi isi untuk loop halus -->
+          <div class="strip-group">
+            <img src="images/kerajinanasatu.jpg" alt="">
+            <img src="images/kerajinandua.jpg" alt="">
+            <img src="images/kerajinantiga.jpg" alt="">
+            <img src="images/kerajinanempat.jpg" alt="">
+          </div>
+          <div class="strip-group">
+          <img src="images/kerajinanasatu.jpg" alt="">
+            <img src="images/kerajinandua.jpg" alt="">
+            <img src="images/kerajinantiga.jpg" alt="">
+            <img src="images/kerajinanempat.jpg" alt="">
+          </div>
+        </div>
+      </div>
+
+     <!-- Row 3: video kanan->kiri, teks kiri->kanan -->
+       <div class="marquee-row reverse">
+        <div class="marquee-item text-move lr">
+          <div class="moving-text">Dukung pengrajin lokal — beli asli, bantu ekonomi masyarakat</div>
+        </div>
+        <div class="marquee-item video-move rl">
+          <video src="images/video2.mp4" autoplay loop muted playsinline></video>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; Kerajinan Lokal Bojonegoro</p>
+  </footer>
+</body>
+</html>
